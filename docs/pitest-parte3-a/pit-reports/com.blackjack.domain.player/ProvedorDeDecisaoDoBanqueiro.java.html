@@ -1,0 +1,615 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta http-equiv="Content-Type" content="text/html;charset=windows-1252">
+    <link rel="stylesheet" type="text/css" href="../style.css">
+</head>
+<body>
+
+
+<h1>ProvedorDeDecisaoDoBanqueiro.java</h1>
+
+<table class="src">
+
+
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@546bdc1a_1'/>
+1
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@546bdc1a_1'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''>package com.blackjack.domain.player;</span></pre></td></tr>
+
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@546bdc1a_2'/>
+2
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@546bdc1a_2'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''></span></pre></td></tr>
+
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@546bdc1a_3'/>
+3
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@546bdc1a_3'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''>import com.blackjack.domain.action.Acao;</span></pre></td></tr>
+
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@546bdc1a_4'/>
+4
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@546bdc1a_4'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''>import com.blackjack.domain.action.ContextoDoJogo;</span></pre></td></tr>
+
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@546bdc1a_5'/>
+5
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@546bdc1a_5'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''>import com.blackjack.domain.hand.Mao;</span></pre></td></tr>
+
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@546bdc1a_6'/>
+6
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@546bdc1a_6'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''></span></pre></td></tr>
+
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@546bdc1a_7'/>
+7
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@546bdc1a_7'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''>import java.util.Set;</span></pre></td></tr>
+
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@546bdc1a_8'/>
+8
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@546bdc1a_8'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''></span></pre></td></tr>
+
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@546bdc1a_9'/>
+9
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@546bdc1a_9'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''>/**</span></pre></td></tr>
+
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@546bdc1a_10'/>
+10
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@546bdc1a_10'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''> * Regra fixa de decisao do banqueiro: pede carta enquanto a pontuacao da mao for menor</span></pre></td></tr>
+
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@546bdc1a_11'/>
+11
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@546bdc1a_11'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''> * que 17 e para a partir de 17 (inclusive). O banqueiro nunca compra seguro.</span></pre></td></tr>
+
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@546bdc1a_12'/>
+12
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@546bdc1a_12'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''> */</span></pre></td></tr>
+
+
+<tr>
+<td class='covered'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@546bdc1a_13'/>
+13
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@546bdc1a_13'></a>
+<span>
+</span>
+</span>
+</td>
+<td class='covered'><pre><span  class=''>public final class ProvedorDeDecisaoDoBanqueiro implements ProvedorDeDecisao {</span></pre></td></tr>
+
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@546bdc1a_14'/>
+14
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@546bdc1a_14'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''></span></pre></td></tr>
+
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@546bdc1a_15'/>
+15
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@546bdc1a_15'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''>    private static final int LIMITE_PARA_PARAR = 17;</span></pre></td></tr>
+
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@546bdc1a_16'/>
+16
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@546bdc1a_16'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''></span></pre></td></tr>
+
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@546bdc1a_17'/>
+17
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@546bdc1a_17'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''>    @Override</span></pre></td></tr>
+
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@546bdc1a_18'/>
+18
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@546bdc1a_18'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''>    public Acao escolherAcao(Mao mao, Set&#60;Acao&#62; acoesDisponiveis, ContextoDoJogo contexto) {</span></pre></td></tr>
+
+
+<tr>
+<td class='covered'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@546bdc1a_19'/>
+19
+</td>
+<td class='killed'>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@546bdc1a_19'>11</a>
+<span>
+
+1. escolherAcao : negated conditional &rarr; KILLED<br/>
+
+2. escolherAcao : removed conditional - replaced comparison check with false &rarr; KILLED<br/>
+
+3. escolherAcao : removed conditional - replaced equality check with false &rarr; KILLED<br/>
+
+4. escolherAcao : changed conditional boundary &rarr; KILLED<br/>
+
+5. escolherAcao : negated conditional &rarr; KILLED<br/>
+
+6. escolherAcao : removed call to com/blackjack/domain/hand/Pontuacao::valor &rarr; KILLED<br/>
+
+7. escolherAcao : removed conditional - replaced equality check with true &rarr; KILLED<br/>
+
+8. escolherAcao : removed conditional - replaced comparison check with true &rarr; KILLED<br/>
+
+9. escolherAcao : removed call to com/blackjack/domain/hand/Mao::pontuacaoAtual &rarr; KILLED<br/>
+
+10. escolherAcao : Substituted 17 with 18 &rarr; KILLED<br/>
+
+11. escolherAcao : removed call to java/util/Set::contains &rarr; KILLED<br/>
+
+</span>
+</span>
+</td>
+<td class='covered'><pre><span  class='killed'>        if (mao.pontuacaoAtual().valor() &#60; LIMITE_PARA_PARAR &#38;&#38; acoesDisponiveis.contains(Acao.PEDIR_CARTA)) {</span></pre></td></tr>
+
+
+<tr>
+<td class='covered'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@546bdc1a_20'/>
+20
+</td>
+<td class='killed'>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@546bdc1a_20'>1</a>
+<span>
+
+1. escolherAcao : replaced return value with null for com/blackjack/domain/player/ProvedorDeDecisaoDoBanqueiro::escolherAcao &rarr; KILLED<br/>
+
+</span>
+</span>
+</td>
+<td class='covered'><pre><span  class='killed'>            return Acao.PEDIR_CARTA;</span></pre></td></tr>
+
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@546bdc1a_21'/>
+21
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@546bdc1a_21'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''>        }</span></pre></td></tr>
+
+
+<tr>
+<td class='covered'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@546bdc1a_22'/>
+22
+</td>
+<td class='killed'>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@546bdc1a_22'>1</a>
+<span>
+
+1. escolherAcao : replaced return value with null for com/blackjack/domain/player/ProvedorDeDecisaoDoBanqueiro::escolherAcao &rarr; KILLED<br/>
+
+</span>
+</span>
+</td>
+<td class='covered'><pre><span  class='killed'>        return Acao.PARAR;</span></pre></td></tr>
+
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@546bdc1a_23'/>
+23
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@546bdc1a_23'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''>    }</span></pre></td></tr>
+
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@546bdc1a_24'/>
+24
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@546bdc1a_24'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''></span></pre></td></tr>
+
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@546bdc1a_25'/>
+25
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@546bdc1a_25'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''>    @Override</span></pre></td></tr>
+
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@546bdc1a_26'/>
+26
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@546bdc1a_26'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''>    public int escolherValorDoSeguro(int valorMaximo) {</span></pre></td></tr>
+
+
+<tr>
+<td class='covered'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@546bdc1a_27'/>
+27
+</td>
+<td class='killed'>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@546bdc1a_27'>1</a>
+<span>
+
+1. escolherValorDoSeguro : Substituted 0 with 1 &rarr; KILLED<br/>
+
+</span>
+</span>
+</td>
+<td class='covered'><pre><span  class='killed'>        return 0;</span></pre></td></tr>
+
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@546bdc1a_28'/>
+28
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@546bdc1a_28'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''>    }</span></pre></td></tr>
+
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@546bdc1a_29'/>
+29
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@546bdc1a_29'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''>}</span></pre></td></tr>
+
+
+
+<tr><td></td><td></td><td><h2>Mutations</h2></td></tr>
+
+
+<tr>
+<td><a href='#org.pitest.mutationtest.report.html.SourceFile@546bdc1a_19'>19</a></td> 
+<td></td>
+<td>
+
+<a name='grouporg.pitest.mutationtest.report.html.SourceFile@546bdc1a_19'/> 
+
+<p class='KILLED'><span class='pop'>1.<span><b>1</b><br/><b>Location : </b>escolherAcao<br/><b>Killed by : </b>com.blackjack.estr.BanqueiroEstruturalTest.decisaoDoBanqueiro(com.blackjack.estr.BanqueiroEstruturalTest)</span></span> negated conditional &rarr; KILLED</span>
+</div> <p class='KILLED'><span class='pop'>2.<span><b>2</b><br/><b>Location : </b>escolherAcao<br/><b>Killed by : </b>com.blackjack.estr.BanqueiroEstruturalTest.decisaoDoBanqueiro(com.blackjack.estr.BanqueiroEstruturalTest)</span></span> removed conditional - replaced comparison check with false &rarr; KILLED</span>
+</div> <p class='KILLED'><span class='pop'>3.<span><b>3</b><br/><b>Location : </b>escolherAcao<br/><b>Killed by : </b>com.blackjack.estr.BanqueiroEstruturalTest.decisaoDoBanqueiro(com.blackjack.estr.BanqueiroEstruturalTest)</span></span> removed conditional - replaced equality check with false &rarr; KILLED</span>
+</div> <p class='KILLED'><span class='pop'>4.<span><b>4</b><br/><b>Location : </b>escolherAcao<br/><b>Killed by : </b>com.blackjack.estr.BanqueiroEstruturalTest.decisaoDoBanqueiro(com.blackjack.estr.BanqueiroEstruturalTest)</span></span> changed conditional boundary &rarr; KILLED</span>
+</div> <p class='KILLED'><span class='pop'>5.<span><b>5</b><br/><b>Location : </b>escolherAcao<br/><b>Killed by : </b>com.blackjack.estr.BanqueiroEstruturalTest.decisaoDoBanqueiro(com.blackjack.estr.BanqueiroEstruturalTest)</span></span> negated conditional &rarr; KILLED</span>
+</div> <p class='KILLED'><span class='pop'>6.<span><b>6</b><br/><b>Location : </b>escolherAcao<br/><b>Killed by : </b>com.blackjack.estr.BanqueiroEstruturalTest.decisaoDoBanqueiro(com.blackjack.estr.BanqueiroEstruturalTest)</span></span> removed call to com/blackjack/domain/hand/Pontuacao::valor &rarr; KILLED</span>
+</div> <p class='KILLED'><span class='pop'>7.<span><b>7</b><br/><b>Location : </b>escolherAcao<br/><b>Killed by : </b>com.blackjack.estr.BanqueiroEstruturalTest.decisaoDoBanqueiro(com.blackjack.estr.BanqueiroEstruturalTest)</span></span> removed conditional - replaced equality check with true &rarr; KILLED</span>
+</div> <p class='KILLED'><span class='pop'>8.<span><b>8</b><br/><b>Location : </b>escolherAcao<br/><b>Killed by : </b>com.blackjack.estr.BanqueiroEstruturalTest.decisaoDoBanqueiro(com.blackjack.estr.BanqueiroEstruturalTest)</span></span> removed conditional - replaced comparison check with true &rarr; KILLED</span>
+</div> <p class='KILLED'><span class='pop'>9.<span><b>9</b><br/><b>Location : </b>escolherAcao<br/><b>Killed by : </b>com.blackjack.estr.BanqueiroEstruturalTest.decisaoDoBanqueiro(com.blackjack.estr.BanqueiroEstruturalTest)</span></span> removed call to com/blackjack/domain/hand/Mao::pontuacaoAtual &rarr; KILLED</span>
+</div> <p class='KILLED'><span class='pop'>10.<span><b>10</b><br/><b>Location : </b>escolherAcao<br/><b>Killed by : </b>com.blackjack.estr.BanqueiroEstruturalTest.decisaoDoBanqueiro(com.blackjack.estr.BanqueiroEstruturalTest)</span></span> Substituted 17 with 18 &rarr; KILLED</span>
+</div> <p class='KILLED'><span class='pop'>11.<span><b>11</b><br/><b>Location : </b>escolherAcao<br/><b>Killed by : </b>com.blackjack.estr.BanqueiroEstruturalTest.decisaoDoBanqueiro(com.blackjack.estr.BanqueiroEstruturalTest)</span></span> removed call to java/util/Set::contains &rarr; KILLED</span>
+</div> 
+</td>
+</tr>
+
+<tr>
+<td><a href='#org.pitest.mutationtest.report.html.SourceFile@546bdc1a_20'>20</a></td> 
+<td></td>
+<td>
+
+<a name='grouporg.pitest.mutationtest.report.html.SourceFile@546bdc1a_20'/> 
+
+<p class='KILLED'><span class='pop'>1.<span><b>1</b><br/><b>Location : </b>escolherAcao<br/><b>Killed by : </b>com.blackjack.estr.BanqueiroEstruturalTest.decisaoDoBanqueiro(com.blackjack.estr.BanqueiroEstruturalTest)</span></span> replaced return value with null for com/blackjack/domain/player/ProvedorDeDecisaoDoBanqueiro::escolherAcao &rarr; KILLED</span>
+</div> 
+</td>
+</tr>
+
+<tr>
+<td><a href='#org.pitest.mutationtest.report.html.SourceFile@546bdc1a_22'>22</a></td> 
+<td></td>
+<td>
+
+<a name='grouporg.pitest.mutationtest.report.html.SourceFile@546bdc1a_22'/> 
+
+<p class='KILLED'><span class='pop'>1.<span><b>1</b><br/><b>Location : </b>escolherAcao<br/><b>Killed by : </b>com.blackjack.estr.BanqueiroEstruturalTest.decisaoDoBanqueiro(com.blackjack.estr.BanqueiroEstruturalTest)</span></span> replaced return value with null for com/blackjack/domain/player/ProvedorDeDecisaoDoBanqueiro::escolherAcao &rarr; KILLED</span>
+</div> 
+</td>
+</tr>
+
+<tr>
+<td><a href='#org.pitest.mutationtest.report.html.SourceFile@546bdc1a_27'>27</a></td> 
+<td></td>
+<td>
+
+<a name='grouporg.pitest.mutationtest.report.html.SourceFile@546bdc1a_27'/> 
+
+<p class='KILLED'><span class='pop'>1.<span><b>1</b><br/><b>Location : </b>escolherValorDoSeguro<br/><b>Killed by : </b>com.blackjack.estr.BanqueiroEstruturalTest.banqueiroNuncaCompraSeguro(com.blackjack.estr.BanqueiroEstruturalTest)</span></span> Substituted 0 with 1 &rarr; KILLED</span>
+</div> 
+</td>
+</tr>
+
+</table>
+
+
+<h2>Active mutators</h2>
+<ul>
+
+<li class='mutator'>CONDITIONALS_BOUNDARY</li>
+
+<li class='mutator'>CONSTRUCTOR_CALLS</li>
+
+<li class='mutator'>EMPTY_RETURNS</li>
+
+<li class='mutator'>EXPERIMENTAL_ARGUMENT_PROPAGATION</li>
+
+<li class='mutator'>EXPERIMENTAL_BIG_DECIMAL</li>
+
+<li class='mutator'>EXPERIMENTAL_BIG_INTEGER</li>
+
+<li class='mutator'>EXPERIMENTAL_MEMBER_VARIABLE</li>
+
+<li class='mutator'>EXPERIMENTAL_NAKED_RECEIVER</li>
+
+<li class='mutator'>EXPERIMENTAL_REMOVE_SWITCH_MUTATOR_[0-99]</li>
+
+<li class='mutator'>EXPERIMENTAL_SWITCH</li>
+
+<li class='mutator'>FALSE_RETURNS</li>
+
+<li class='mutator'>INCREMENTS</li>
+
+<li class='mutator'>INLINE_CONSTS</li>
+
+<li class='mutator'>INVERT_NEGS</li>
+
+<li class='mutator'>MATH</li>
+
+<li class='mutator'>NEGATE_CONDITIONALS</li>
+
+<li class='mutator'>NON_VOID_METHOD_CALLS</li>
+
+<li class='mutator'>NULL_RETURNS</li>
+
+<li class='mutator'>PRIMITIVE_RETURNS</li>
+
+<li class='mutator'>REMOVE_CONDITIONALS_EQUAL_ELSE</li>
+
+<li class='mutator'>REMOVE_CONDITIONALS_EQUAL_IF</li>
+
+<li class='mutator'>REMOVE_CONDITIONALS_ORDER_ELSE</li>
+
+<li class='mutator'>REMOVE_CONDITIONALS_ORDER_IF</li>
+
+<li class='mutator'>REMOVE_INCREMENTS</li>
+
+<li class='mutator'>TRUE_RETURNS</li>
+
+<li class='mutator'>VOID_METHOD_CALLS</li>
+
+</ul>
+
+<h2>Tests examined</h2>
+<ul>
+<li>com.blackjack.estr.BanqueiroEstruturalTest.decisaoDoBanqueiro(com.blackjack.estr.BanqueiroEstruturalTest) (0 ms)</li><li>com.blackjack.func.PagamentosFuncionalTest.ct32_naturalTemPrioridadeSobreVinteEUmDeTresCartasDoDealer(com.blackjack.func.PagamentosFuncionalTest) (1 ms)</li><li>com.blackjack.func.BanqueiroFuncionalTest.ct36_estouroDoDealerFazOJogadorVencer(com.blackjack.func.BanqueiroFuncionalTest) (0 ms)</li><li>com.blackjack.func.BanqueiroFuncionalTest.ct10_dealerComDezesseisCompraUmaCartaEParaEmDezoito(com.blackjack.func.BanqueiroFuncionalTest) (1 ms)</li><li>com.blackjack.func.BanqueiroFuncionalTest.ct30_asCompradoPeloDealerValeUmEEncerraEmDezessete(com.blackjack.func.BanqueiroFuncionalTest) (1 ms)</li><li>com.blackjack.func.AcoesDoJogadorFuncionalTest.ct58_standNaPrimeiraAcaoEncerraAMaoEPassaAVezAoDealer(com.blackjack.func.AcoesDoJogadorFuncionalTest) (1 ms)</li><li>com.blackjack.func.BanqueiroFuncionalTest.ct51_dealerEstouraEmVinteETresENaoCompraNovamente(com.blackjack.func.BanqueiroFuncionalTest) (2 ms)</li><li>com.blackjack.estr.JogoDeBlackjackEstruturalTest.rodadaComBaralhoEmbaralhado(com.blackjack.estr.JogoDeBlackjackEstruturalTest) (19 ms)</li><li>com.blackjack.estr.MainEstruturalTest.umJogador(com.blackjack.estr.MainEstruturalTest) (2 ms)</li><li>com.blackjack.estr.MainEstruturalTest.doisJogadores(com.blackjack.estr.MainEstruturalTest) (26 ms)</li><li>com.blackjack.estr.RodadaEstruturalTest.rodadaSemJogadores(com.blackjack.estr.RodadaEstruturalTest) (0 ms)</li><li>com.blackjack.func.PagamentosFuncionalTest.ct14_blackjackNaturalPagaTresParaDoisSobreAAposta(com.blackjack.func.PagamentosFuncionalTest) (2 ms)</li><li>com.blackjack.func.PagamentosFuncionalTest.ct35_empateNaoNaturalDevolveAAposta(com.blackjack.func.PagamentosFuncionalTest) (0 ms)</li><li>com.blackjack.func.BanqueiroFuncionalTest.ct11_dealerComDezesseteNaoCompra(com.blackjack.func.BanqueiroFuncionalTest) (0 ms)</li><li>com.blackjack.func.PagamentosFuncionalTest.ct55_vinteEUmComTresCartasPagaUmParaUm(com.blackjack.func.PagamentosFuncionalTest) (0 ms)</li><li>com.blackjack.func.PagamentosFuncionalTest.ct33_vitoriaComumRetornaODobroDaAposta(com.blackjack.func.PagamentosFuncionalTest) (1 ms)</li><li>com.blackjack.func.AcoesDoJogadorFuncionalTest.ct41_seguroComSaldoInsuficienteNaoEhOferecido(com.blackjack.func.AcoesDoJogadorFuncionalTest) (1 ms)</li><li>com.blackjack.func.PagamentosFuncionalTest.ct13_estouroDoJogadorPerdeAAposta(com.blackjack.func.PagamentosFuncionalTest) (1 ms)</li><li>com.blackjack.func.ParametrosDeEntradaFuncionalTest.ct23_apostaIgualABancaEhAceitaEDeixaSaldoZero(com.blackjack.func.ParametrosDeEntradaFuncionalTest) (1 ms)</li><li>com.blackjack.func.AcoesDoJogadorFuncionalTest.ct46_dividirComSaldoInsuficienteEhRecusado(com.blackjack.func.AcoesDoJogadorFuncionalTest) (1 ms)</li><li>com.blackjack.func.AcoesDoJogadorFuncionalTest.ct39_seguroNaoEhOferecidoQuandoADealerNaoMostraAs(com.blackjack.func.AcoesDoJogadorFuncionalTest) (1 ms)</li><li>com.blackjack.func.ParametrosDeEntradaFuncionalTest.ct24_apostaImediatamenteAbaixoDaBancaEhAceitaEDeixaSaldoUm(com.blackjack.func.ParametrosDeEntradaFuncionalTest) (1 ms)</li><li>com.blackjack.func.ParametrosDeEntradaFuncionalTest.ct01_bancaEApostaMinimasSaoAceitasEDistribuemDuasCartasParaCadaParticipante(com.blackjack.func.ParametrosDeEntradaFuncionalTest) (1 ms)</li><li>com.blackjack.func.PagamentosFuncionalTest.ct34_derrotaComumPerdeAAposta(com.blackjack.func.PagamentosFuncionalTest) (4 ms)</li><li>com.blackjack.func.AcoesDoJogadorFuncionalTest.ct06_dobrarComSaldoInsuficienteEhRecusado(com.blackjack.func.AcoesDoJogadorFuncionalTest) (2 ms)</li><li>com.blackjack.func.BanqueiroFuncionalTest.ct31_dealerParaEmSoftDezessete(com.blackjack.func.BanqueiroFuncionalTest) (1 ms)</li><li>com.blackjack.func.PagamentosFuncionalTest.ct50_doubleVencedorRetornaODobroDaApostaDobrada(com.blackjack.func.PagamentosFuncionalTest) (1 ms)</li><li>com.blackjack.func.BanqueiroFuncionalTest.ct59_dealerEmVinteSemNaturalVenceEOSeguroNaoContratadoNaoPaga(com.blackjack.func.BanqueiroFuncionalTest) (1 ms)</li><li>com.blackjack.func.AcoesDoJogadorFuncionalTest.ct60_hitListadoEhAceitoEMantemAMaoAtiva(com.blackjack.func.AcoesDoJogadorFuncionalTest) (2 ms)</li><li>com.blackjack.func.PagamentosFuncionalTest.ct47_cadaMaoDoSplitEhLiquidadaIndependentemente(com.blackjack.func.PagamentosFuncionalTest) (1 ms)</li><li>com.blackjack.func.AcoesDoJogadorFuncionalTest.ct16_comandosInexistentesSaoRejeitadosSemAlterarEstado(com.blackjack.func.AcoesDoJogadorFuncionalTest) (2 ms)</li><li>com.blackjack.func.AcoesDoJogadorFuncionalTest.ct42_dobrarAposAPrimeiraAcaoEhRecusado(com.blackjack.func.AcoesDoJogadorFuncionalTest) (3 ms)</li><li>com.blackjack.func.AcoesDoJogadorFuncionalTest.ct44_duasFigurasDiferentesPodemSerDivididas(com.blackjack.func.AcoesDoJogadorFuncionalTest) (1 ms)</li><li>com.blackjack.func.AcoesDoJogadorFuncionalTest.ct54_hitAposStandEhRecusado(com.blackjack.func.AcoesDoJogadorFuncionalTest) (5 ms)</li><li>com.blackjack.func.AcoesDoJogadorFuncionalTest.ct43_dobrarComSaldoIgualAApostaEhPermitido(com.blackjack.func.AcoesDoJogadorFuncionalTest) (1 ms)</li><li>com.blackjack.func.AcoesDoJogadorFuncionalTest.ct08_dividirSemParElegivelEhRecusado(com.blackjack.func.AcoesDoJogadorFuncionalTest) (5 ms)</li><li>com.blackjack.func.AcoesDoJogadorFuncionalTest.ct56_seguroNaoPositivoNaoDebitaFichas(com.blackjack.func.AcoesDoJogadorFuncionalTest) (1 ms)</li><li>com.blackjack.func.JogoFuncionalTest.ct53_derrotaComTodaABancaImpedeNovaRodada(com.blackjack.func.JogoFuncionalTest) (1 ms)</li><li>com.blackjack.func.JogoFuncionalTest.ct17_bancaZeradaEncerraOJogoSemNovaRodada(com.blackjack.func.JogoFuncionalTest) (1 ms)</li><li>com.blackjack.func.PagamentosFuncionalTest.ct37_seguroPerdidoEVitoriaComumSomamNoSaldo(com.blackjack.func.PagamentosFuncionalTest) (0 ms)</li><li>com.blackjack.func.AcoesDoJogadorFuncionalTest.ct45_dividirAposAPrimeiraAcaoEhRecusado(com.blackjack.func.AcoesDoJogadorFuncionalTest) (5 ms)</li><li>com.blackjack.func.JogoFuncionalTest.ct49_sairAposARodadaEncerraComSaldoETotalDeRodadas(com.blackjack.func.JogoFuncionalTest) (1 ms)</li><li>com.blackjack.func.AcoesDoJogadorFuncionalTest.ct38_seguroAcimaDoMaximoEhRecusado(com.blackjack.func.AcoesDoJogadorFuncionalTest) (1 ms)</li><li>com.blackjack.func.AcoesDoJogadorFuncionalTest.ct52_hitComVinteEUmEhRecusado(com.blackjack.func.AcoesDoJogadorFuncionalTest) (3 ms)</li><li>com.blackjack.estr.RodadaEstruturalTest.doisJogadoresNaMesmaRodada(com.blackjack.estr.RodadaEstruturalTest) (17 ms)</li><li>com.blackjack.func.AcoesDoJogadorFuncionalTest.ct07_dividirCriaDuasMaosIndependentesComApostasProprias(com.blackjack.func.AcoesDoJogadorFuncionalTest) (6 ms)</li><li>com.blackjack.func.AcoesDoJogadorFuncionalTest.ct57_seguroNoLimiteMaximoEhAceitoEDebitado(com.blackjack.func.AcoesDoJogadorFuncionalTest) (6 ms)</li><li>com.blackjack.func.JogoFuncionalTest.ct48_continuarAposVitoriaDebitaNovaApostaERedistribuiCartas(com.blackjack.func.JogoFuncionalTest) (1 ms)</li><li>com.blackjack.func.AcoesDoJogadorFuncionalTest.ct40_seguroForaDoMomentoInicialEhRecusado(com.blackjack.func.AcoesDoJogadorFuncionalTest) (17 ms)</li><li>com.blackjack.func.AcoesDoJogadorFuncionalTest.ct05_dobrarDuplicaAApostaRecebeUmaCartaEEncerraAMao(com.blackjack.func.AcoesDoJogadorFuncionalTest) (29 ms)</li><li>com.blackjack.estr.BanqueiroEstruturalTest.banqueiroNuncaCompraSeguro(com.blackjack.estr.BanqueiroEstruturalTest) (0 ms)</li>
+</ul>
+
+<br/>
+
+Report generated by <a href='https://pitest.org'>PIT</a> 1.30.1 <a href='https://github.com/sponsors/hcoles'>support</a>
+
+</body>
+</html>
