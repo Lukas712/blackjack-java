@@ -82,10 +82,13 @@
                         <param>com.blackjack.*</param>
                     </targetClasses>
 
+
                     <targetTests>
                         <param>com.blackjack.func.*</param>
                         <param>com.blackjack.estr.*</param>
+                        <param>com.blackjack.mut.*</param>
                     </targetTests>
+
 
                     <mutators>
                         <mutator>ALL</mutator>

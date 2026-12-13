@@ -49,6 +49,7 @@ public class MainEstruturalTest {
         assertTrue(saida.contains("Rodada 1"));
         assertTrue(saida.contains("FIM DE JOGO"));
         assertTrue(saida.contains("Total de rodadas jogadas: 1"));
+        assertTrue(saida.contains("Quantos jogadores (1 a 3)? "));
     }
 
     @Test
